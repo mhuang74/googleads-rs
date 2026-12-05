@@ -13,8 +13,14 @@ readme = "README.md"
 
 [lib]
 
+[features]
+default = ["tls-ring"]
+# The rustls crypto provider tonic is built with.
+tls-ring = ["tonic/tls-ring"]
+tls-aws-lc = ["tonic/tls-aws-lc"]
+
 [dependencies]
-tonic = { version = "0.14.2", features = ["tls-ring", "tls-native-roots"] }
+tonic = { version = "0.14.2", features = ["tls-native-roots"] }
 tonic-prost = "0.14"
 prost = "0.14"
 prost-types = "0.14"
