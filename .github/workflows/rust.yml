@@ -19,6 +19,14 @@ jobs:
       uses: dtolnay/rust-toolchain@stable
     - name: Check (xtask)
       run: cargo xtask check
+    - name: Check aws-lc-rs provider build
+      run: cargo check --all-targets --no-default-features --features tls-aws-lc
+    - name: Assert aws-lc-rs build does not include ring
+      run: |
+        if cargo tree --no-default-features --features tls-aws-lc -e normal,build --prefix none | grep -q '^ring v'; then
+          echo 'ring is in the dependency graph with only tls-aws-lc enabled' >&2
+          exit 1
+        fi
 
   test-with-coverage:
     runs-on: ubuntu-latest
