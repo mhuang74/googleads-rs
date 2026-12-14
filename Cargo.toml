@@ -33,7 +33,7 @@ anyhow = "1"
 tonic-build = "0.14"
 tonic-prost-build = "0.14"
 prost-build = "0.14"
-walkdir = "2"
+walkdir = "3"
 build-print = "1.0"
 which = "8"
 
