@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [26.3.0] - 2026-12-14
+
+### Changed
+- Migration to Google Ads API v26.3 (#113); proto definitions regenerated with lift measurement resources, the `lift_outcome` enum, `partner_match_user_list_view`, and reach plan/metrics updates
+- Includes the v26.1 and v26.2 proto migrations, which were never published as separate crates: budget network settings, local services eligibility, and new metrics/user-interest fields
+- Build dependency `walkdir` bumped from 2 to 3
+
+### Added
+- Selectable rustls crypto provider via Cargo features: `tls-ring` (default) and `tls-aws-lc`; README documents the additive-feature caveat and the C toolchain/cmake requirement (#111, #115)
+
 ## [26.0.0] - 2026-10-16
 
 ### Changed
@@ -161,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial tagged release with Google Ads API support
 
+[26.3.0]: https://github.com/mhuang74/googleads-rs/compare/v26.0.0...v26.3.0
 [26.0.0]: https://github.com/mhuang74/googleads-rs/compare/v25.1.0...v26.0.0
 [25.1.0]: https://github.com/mhuang74/googleads-rs/compare/v24.2.0...v25.1.0
 [24.2.0]: https://github.com/mhuang74/googleads-rs/compare/v23.2.0...v24.2.0
