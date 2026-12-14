@@ -40,7 +40,7 @@ Default builds are unchanged. To use `aws-lc-rs`, disable default features:
 
 ```toml
 [dependencies]
-googleads-rs = { version = "26.2", default-features = false, features = ["tls-aws-lc"] }
+googleads-rs = { version = "26.2.0", default-features = false, features = ["tls-aws-lc"] }
 ```
 
 Cargo features are additive: if anything else in the dependency graph enables `tls-ring`
