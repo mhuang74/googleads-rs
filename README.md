@@ -27,6 +27,28 @@ I use it for my [mcc-gaql](https://github.com/mhuang74/mcc-gaql-rs) command line
 
 The `GoogleAdsRow.get(path: &str)` accessor method uses `prost-reflect` for dynamic field access, allowing you to retrieve any field from the protobuf message by its GAQL path without hardcoding match arms for each field. 
 
+## TLS crypto provider
+
+The TLS stack is `rustls`, and its crypto provider is selectable:
+
+| Cargo feature | Provider |
+| --- | --- |
+| `tls-ring` (default) | `ring` |
+| `tls-aws-lc` | `aws-lc-rs` (requires a C toolchain and `cmake` at build time) |
+
+Default builds are unchanged. To use `aws-lc-rs`, disable default features:
+
+```toml
+[dependencies]
+googleads-rs = { version = "26.3.0", default-features = false, features = ["tls-aws-lc"] }
+```
+
+Cargo features are additive: if anything else in the dependency graph enables `tls-ring`
+(including another dependency pulling `googleads-rs` with default features), `ring` is
+compiled and used. A build with neither provider feature compiles, but TLS connections
+panic at runtime unless the application installs a process-default
+`rustls::crypto::CryptoProvider`.
+
 ## Example
 
 ```
